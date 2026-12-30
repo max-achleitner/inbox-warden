@@ -279,6 +279,7 @@ brauchen Sie die Serverregel für NDA-Mails trotzdem.
 - *„Leite die Mail mit dem Lieferschein an buchhaltung@meinefirma.at weiter — als Entwurf.“*
 - *„Markiere alles von der Steuerberatung als wichtig.“*
 - *„Häng Angebot_Huber.pdf aus meinem Angebote-Ordner an den Antwortentwurf.“* — nur aus den „Ordnern für Anhänge“.
+- *„Was steht in der angehängten Rechnung, und bis wann ist sie zu zahlen?“* — Claude liest den Text von PDFs, aber keine eingescannten Seiten (Kommandozeilen-Version: ab Node.js 22). Prüfen Sie Betrag und IBAN im PDF selbst, bevor Sie zahlen.
 - *„Speichere die PDF-Anhänge aus den Mails von gestern.“* — landet im „Ablageordner“.
 
 ## Sicherheit

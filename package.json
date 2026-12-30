@@ -74,6 +74,7 @@
     "jose": "^6.2.12",
     "mailparser": "3.15.7",
     "nodemailer": "^10.6.11",
+    "unpdf": "^3.1.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
