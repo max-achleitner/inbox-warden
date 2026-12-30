@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `download_attachment` returns the text of PDF attachments (`convertedFromPdf`), such as invoices and quotes: whole pages up to `files.maxInlineTextBytes`, `nextPage` and `startPage` to read on, filled-in form fields included. Text too small to see and hidden form fields are removed and only scanned for prompt injection. Scanned PDFs (`noText`), password-protected and damaged ones are named as such. PDFs are read on your computer in a separate thread with limits on time (20 seconds), memory and size (25 MB). Needs Node.js 22 or newer, which Claude Desktop includes; on Node.js 20 everything else keeps working.
+
 ## [0.7.1] - 2026-12-30
 
 ### Security

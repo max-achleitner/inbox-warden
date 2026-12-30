@@ -262,6 +262,7 @@ if `allow` covers it. As long as the Inbox is allowed, you still need the server
 - *"Forward the email with the delivery note to accounting@mycompany.com — as a draft."*
 - *"Flag everything from our tax adviser."*
 - *"Attach Quote_Huber.pdf from my quotes folder to the reply draft."* — only from the folders you allowed.
+- *"What does the attached invoice say, and when is it due?"* — Claude reads the text of PDFs, but not scanned pages (command-line version: Node.js 22 or newer). Check the amount and the account number in the PDF itself before you pay.
 - *"Save the PDF attachments from yesterday's emails."* — they go into your folder for saved attachments.
 
 ## Security
