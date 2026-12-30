@@ -1,6 +1,6 @@
 # Privacy notice — Inbox Warden
 
-*Last updated: 2026-10-14*
+*Last updated: 2026-12-30*
 
 Inbox Warden is software that runs on your own computer (or on your own server, if you host the HTTP version). It is not a service: the author does not operate servers for it and receives no data from it.
 
@@ -14,7 +14,7 @@ Inbox Warden is software that runs on your own computer (or on your own server, 
 
 - Your IMAP and SMTP servers.
 - Microsoft's or Google's sign-in endpoints, only when you use that sign-in method.
-- **Server detection**, only when the server fields are empty: a DNS lookup of your domain's mail servers and requests to `autoconfig.<your domain>` and Mozilla's `autoconfig.thunderbird.net`. These see your email domain, never your password or your mail. Turn on "Advanced: don't look up servers online" (or set `IMAP_MCP_NO_AUTOCONFIG=1`) and enter the servers yourself to avoid them.
+- **Server detection**, only when the server fields are empty and Inbox Warden does not already know your provider: a DNS lookup of your domain's mail servers and, if that does not identify the provider, requests to `autoconfig.<your domain>`, which receives your full email address, and then, if needed, to Mozilla's `autoconfig.thunderbird.net`, which receives only your email domain. None of them receives your password or your mail. Turn on "Advanced: don't look up servers online" (or set `IMAP_MCP_NO_AUTOCONFIG=1`) and enter the servers yourself to avoid them.
 
 ## Where email content goes
 
@@ -37,4 +37,4 @@ Questions: open an issue at https://github.com/max-achleitner/inbox-warden/issue
 
 ---
 
-**Kurzfassung (Deutsch):** Inbox Warden läuft auf Ihrem eigenen Rechner. Der Autor betreibt keine Server und erhält keine Daten. Die Software greift mit den von Ihnen erteilten Rechten auf Ihr Postfach zu. E-Mail-Inhalte, die Claude abruft, gehen an die genutzte KI-Anwendung (bei Claude: Anthropic). Sind die Serverfelder leer, wird Ihre Maildomain (nie das Passwort) per DNS und bei Mozillas Autoconfig-Dienst nachgeschlagen; das lässt sich abschalten. Lokal gespeichert werden nur Konfiguration, ein Prüfprotokoll ohne Nachrichteninhalte und Zähler für Versandlimits. Keine Telemetrie.
+**Kurzfassung (Deutsch):** Inbox Warden läuft auf Ihrem eigenen Rechner. Der Autor betreibt keine Server und erhält keine Daten. Die Software greift mit den von Ihnen erteilten Rechten auf Ihr Postfach zu. E-Mail-Inhalte, die Claude abruft, gehen an die genutzte KI-Anwendung (bei Claude: Anthropic). Sind die Serverfelder leer und ist der Anbieter nicht schon bekannt, sucht Inbox Warden die Server online: Ihre Maildomain geht an DNS und, falls nötig, an Mozillas Autoconfig-Dienst, Ihre vollständige E-Mail-Adresse an `autoconfig.<Ihre Domain>`; das Passwort geht an keinen davon. Das lässt sich abschalten. Lokal gespeichert werden nur Konfiguration, ein Prüfprotokoll ohne Nachrichteninhalte und Zähler für Versandlimits. Keine Telemetrie.

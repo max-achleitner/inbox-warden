@@ -21,7 +21,7 @@
 | send | — (draft or composed message goes **to** the mail server) | Delivery result, Message-ID |
 | organise (move / flag / delete) | UIDs, folder names | Result counts |
 
-The server itself sends nothing anywhere except to the configured IMAP/SMTP servers and — during setup or token refresh — to the OAuth endpoints of Microsoft or Google. Autoconfiguration lookups, which reveal the email domain, happen during setup and, in env-only mode without server fields, at every start (DNS MX, `autoconfig.<domain>`, `autoconfig.thunderbird.net`); disable them with `IMAP_MCP_NO_AUTOCONFIG=1`. There is **no telemetry**.
+The server itself sends nothing anywhere except to the configured IMAP/SMTP servers and — during setup or token refresh — to the OAuth endpoints of Microsoft or Google. Autoconfiguration lookups, which reveal the email domain (and the full address to `autoconfig.<domain>`), happen during setup and, in env-only mode without server fields, at every start (DNS MX, `autoconfig.<domain>`, `autoconfig.thunderbird.net`); disable them with `IMAP_MCP_NO_AUTOCONFIG=1`. There is **no telemetry**.
 
 ## 3. What is stored locally
 

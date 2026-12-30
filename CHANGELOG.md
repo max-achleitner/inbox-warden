@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- The Claude Code plugin starts the npm package, pinned to the plugin's version, instead of downloading the `.mcpb` bundle, because Claude's plugin directory does not accept bundles. It now needs Node.js 20.19 or newer on the computer and takes one attachment folder instead of several. After the update, open `/plugin` → **Installed** → **Inbox Warden** → **Configure** and check your settings; you may have to enter them again.
+
+### Added
+- The Claude Code plugin has an icon and links to the guide, support and the privacy policy.
+
 ## [0.7.1] - 2026-12-30
 
 ### Security

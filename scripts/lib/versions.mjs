@@ -3,8 +3,12 @@ import { join } from "node:path";
 
 export const PLUGIN_MANIFEST = "plugin/.claude-plugin/plugin.json";
 
-export function bundleUrl(name, version) {
-  return `https://github.com/max-achleitner/inbox-warden/releases/download/v${version}/${name}-${version}.mcpb`;
+/**
+ * The plugin starts the npm package pinned to one exact version: Claude's plugin directory refuses
+ * .mcpb bundles fetched from a URL and unpinned npx launchers.
+ */
+export function serverArgs(name, version) {
+  return ["-y", `${name}@${version}`, "serve"];
 }
 
 function read(root, file) {
@@ -19,10 +23,11 @@ export function versionProblems(root) {
   if (plugin.version !== pkg.version) {
     problems.push(`${PLUGIN_MANIFEST} version is ${plugin.version}, expected ${pkg.version}`);
   }
-  const expectedUrl = bundleUrl(pkg.name, pkg.version);
-  if (plugin.mcpServers !== expectedUrl) {
-    const shown = String(plugin.mcpServers).match(/\/v([^/]+)\//)?.[1] ?? String(plugin.mcpServers);
-    problems.push(`${PLUGIN_MANIFEST} mcpServers points at ${shown}, expected ${expectedUrl}`);
+  const server = plugin.mcpServers?.[pkg.name];
+  const shown = [server?.command, ...(server?.args ?? [])].join(" ");
+  const expected = ["npx", ...serverArgs(pkg.name, pkg.version)].join(" ");
+  if (shown !== expected) {
+    problems.push(`${PLUGIN_MANIFEST} starts "${shown}", expected "${expected}"`);
   }
   return problems;
 }
@@ -31,6 +36,9 @@ export function syncVersions(root) {
   const pkg = read(root, "package.json");
   const plugin = read(root, PLUGIN_MANIFEST);
   plugin.version = pkg.version;
-  plugin.mcpServers = bundleUrl(pkg.name, pkg.version);
+  plugin.mcpServers = {
+    ...plugin.mcpServers,
+    [pkg.name]: { ...plugin.mcpServers?.[pkg.name], command: "npx", args: serverArgs(pkg.name, pkg.version) },
+  };
   writeFileSync(join(root, PLUGIN_MANIFEST), JSON.stringify(plugin, null, 2) + "\n");
 }
