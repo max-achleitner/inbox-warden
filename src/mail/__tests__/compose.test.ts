@@ -19,6 +19,16 @@ describe("composeMessage", () => {
     text: "Hallo",
   };
 
+  it("sends only to the mailbox, never to an address in a comment or quoted name", async () => {
+    for (const to of [
+      "(a (b) evil@evil.example) anna@kunde.example",
+      "Anna (x (y) evil@evil.example, z) <anna@kunde.example>",
+      'Team: "Anna; evil@evil.example" <anna@kunde.example>;',
+    ]) {
+      expect((await composeMessage({ ...base, to })).envelope.to).toEqual(["anna@kunde.example"]);
+    }
+  });
+
   it("encodes non-ASCII attachment filenames per RFC 2231 and keeps all headers 7-bit", async () => {
     const { raw } = await composeMessage({
       ...base,

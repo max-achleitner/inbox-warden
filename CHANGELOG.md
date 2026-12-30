@@ -12,6 +12,12 @@ All notable changes to this project are documented here. The format follows
 ### Added
 - The Claude Code plugin has an icon and links to the guide, support and the privacy policy.
 
+## [0.7.1] - 2026-12-30
+
+### Security
+- A crafted sender could redirect a reply. An address inside a nested comment (`From: (a (b) evil@evil.example) anna@example.com`) or behind a semicolon in a quoted group name was read as the sender, so `read_email` showed it and `reply_draft` addressed the draft to it, for a From header without any warning. Recipients of drafts and sent mail were read the same way. Fixed by updating nodemailer (GHSA-8c8m-p3m8-cjg8, GHSA-m943-m63m-w62w, GHSA-85x2-q946-cp5h) and mailparser.
+- Updated `hono` and `@hono/node-server` (remote mode), `semver` and `domutils` to versions without known vulnerabilities.
+
 ## [0.7.0] - 2026-10-22
 
 ### Security
