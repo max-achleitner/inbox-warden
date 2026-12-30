@@ -1,6 +1,6 @@
 {
   "name": "inbox-warden",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Email for Claude and other AI assistants: search, read, organise, draft and send via IMAP/SMTP, with permission tiers, an audit log and prompt-injection screening.",
   "type": "module",
   "main": "dist/server.js",
@@ -63,7 +63,7 @@
     "node": ">=20.19.0"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.1",
+    "@hono/node-server": "^2.1.13",
     "@modelcontextprotocol/server": "^2.3.1",
     "@napi-rs/keyring": "^2.1.1",
     "domhandler": "^5.0.3",
@@ -72,8 +72,8 @@
     "htmlparser2": "~10.1.0",
     "imapflow": "^2.4.2",
     "jose": "^6.2.12",
-    "mailparser": "^3.9.39",
-    "nodemailer": "^10.1.1",
+    "mailparser": "3.15.7",
+    "nodemailer": "^10.6.11",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -90,5 +90,8 @@
   },
   "optionalDependencies": {
     "keytar": "^7.9.0"
+  },
+  "overrides": {
+    "domutils": "^4.1.2"
   }
 }
