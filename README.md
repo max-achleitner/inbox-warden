@@ -16,7 +16,7 @@ iCloud, Yahoo, or your own mail server.
 | Google Workspace sign-in (your organisation's OAuth client) | — | — | ✓ |
 | Several mailboxes in one installation | — | — | ✓ |
 | Own server with a self-signed certificate (pinned) | — | — | ✓ |
-| Needs Node.js on the computer | no | no | yes (20.19+) |
+| Needs Node.js on the computer | no | yes (20.19+) | yes (20.19+) |
 
 **Microsoft 365 and Outlook.com are a preview.** Inbox Warden does not ship its own Microsoft app yet, so your
 administrator registers one once ([steps](docs/guide/providers.md#microsoft-365--exchange-online--for-the-administrator)),
@@ -44,6 +44,8 @@ because Desktop cannot confirm any signature. See [Verify downloads](#verify-dow
 [hardening guide](docs/security/hardening-guide.md).
 
 ### Claude Code
+
+Requires Node.js 20.19 or newer.
 
 ```bash
 claude plugin marketplace add max-achleitner/inbox-warden

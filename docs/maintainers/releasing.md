@@ -18,15 +18,15 @@
 3. `git push origin master --follow-tags`.
 4. Approve the `release` environment once when the `publish` job asks.
 5. Check the release page: `.mcpb` (unsigned since 0.7.0; the workflow's ZIP check passed), `.tgz`, SBOM and `SHA256SUMS` attached; `npm view inbox-warden@x.y.z dist.attestations` shows provenance.
-6. `claude plugin marketplace update achleitner && claude plugin update inbox-warden@achleitner` installs the new bundle.
+6. `claude plugin marketplace update achleitner && claude plugin update inbox-warden@achleitner` installs the new version.
 
-The plugin manifest on `master` points at the new release URL from step 3 on; installs started before the
-release job finishes (≈ 15 minutes) fail with a download error and succeed when retried.
+The plugin manifest on `master` starts the new npm version from step 3 on; a plugin installed before the
+release job finishes (≈ 15 minutes) cannot start its server and works after a reconnect (`/mcp`).
 
 ## Release candidates
 
 Tag release candidates from a branch so `master` (and with it the plugin marketplace) keeps pointing at the
-last stable bundle: `git switch -c rc/x.y.z && npm version x.y.z-rc.1 && git push origin rc/x.y.z --follow-tags`.
+last stable version: `git switch -c rc/x.y.z && npm version x.y.z-rc.1 && git push origin rc/x.y.z --follow-tags`.
 The workflow publishes versions containing `-` with the npm dist-tag `next` and marks the GitHub release as a
 pre-release, so `npm install inbox-warden` keeps installing the stable version. Delete the branch afterwards.
 

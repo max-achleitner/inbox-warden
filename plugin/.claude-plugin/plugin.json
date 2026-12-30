@@ -17,5 +17,118 @@
     "inbox",
     "mcp"
   ],
-  "mcpServers": "https://github.com/max-achleitner/inbox-warden/releases/download/v0.7.0/inbox-warden-0.7.0.mcpb"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/max-achleitner/inbox-warden/blob/master/docs/guide/en/README.md",
+  "supportUrl": "https://github.com/max-achleitner/inbox-warden/issues",
+  "privacyPolicyUrl": "https://github.com/max-achleitner/inbox-warden/blob/master/PRIVACY.md",
+  "mcpServers": {
+    "inbox-warden": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "inbox-warden@0.7.0",
+        "serve"
+      ],
+      "env": {
+        "IMAP_MCP_EMAIL": "${user_config.email}",
+        "IMAP_MCP_PASSWORD": "${user_config.password}",
+        "IMAP_MCP_USERNAME": "${user_config.username}",
+        "IMAP_MCP_DISPLAY_NAME": "${user_config.display_name}",
+        "IMAP_MCP_IMAP_HOST": "${user_config.imap_host}",
+        "IMAP_MCP_SMTP_HOST": "${user_config.smtp_host}",
+        "IMAP_MCP_NO_AUTOCONFIG": "${user_config.skip_server_lookup}",
+        "IMAP_MCP_DOWNLOAD_DIR": "${user_config.download_dir}",
+        "IMAP_MCP_ALLOW_SEND": "${user_config.allow_send}",
+        "IMAP_MCP_ALLOW_DELETE": "${user_config.allow_delete}",
+        "IMAP_MCP_DENY_FOLDERS": "${user_config.locked_folders}",
+        "IMAP_MCP_ATTACHMENT_DIRS": "${user_config.attachment_dir}"
+      }
+    }
+  },
+  "userConfig": {
+    "email": {
+      "type": "string",
+      "title": "Email address",
+      "description": "The mailbox Claude may use, e.g. office@your-company.at.",
+      "required": true
+    },
+    "password": {
+      "type": "string",
+      "title": "Password (Gmail: app password)",
+      "description": "Gmail, Yahoo and iCloud require an app password (see the guide). Kept in Claude Code's credential store, not in settings.json.",
+      "sensitive": true,
+      "required": false,
+      "default": ""
+    },
+    "display_name": {
+      "type": "string",
+      "title": "Your name (optional)",
+      "description": "Shown to recipients as the sender, e.g. Maximilian Achleitner.",
+      "required": false,
+      "default": ""
+    },
+    "allow_send": {
+      "type": "boolean",
+      "title": "Claude may send email",
+      "description": "Off: Claude only writes drafts and you send them. On: Claude may send; Claude asks for your approval before each email.",
+      "default": false,
+      "required": false
+    },
+    "allow_delete": {
+      "type": "boolean",
+      "title": "Claude may move email to Trash",
+      "description": "Moves email into the Trash only. Nothing is ever deleted permanently; you empty the Trash yourself.",
+      "default": false,
+      "required": false
+    },
+    "locked_folders": {
+      "type": "string",
+      "title": "Locked folders (comma-separated)",
+      "description": "Folders Claude must not see, e.g. for mail under an NDA. Separate names with commas: _NDA_Inbox, _NDA_Project. The name alone is enough, wherever the folder is; subfolders are locked too. Wildcards work: _NDA_* locks every folder starting with _NDA_. A name that contains a comma: write ? in place of the comma.",
+      "required": false,
+      "default": ""
+    },
+    "attachment_dir": {
+      "type": "directory",
+      "title": "Attachment folder (optional)",
+      "description": "Claude can attach files to drafts only from this folder (and its subfolders). Leave empty to switch file attachments off.",
+      "required": false,
+      "default": ""
+    },
+    "download_dir": {
+      "type": "directory",
+      "title": "Download folder (optional)",
+      "description": "Claude saves email attachments only into this folder. Leave empty to switch saving off.",
+      "required": false,
+      "default": ""
+    },
+    "imap_host": {
+      "type": "string",
+      "title": "Advanced: incoming server (IMAP)",
+      "description": "Leave empty to detect it from your address. Own or unusual provider: imap.example.com, or with a port imap.example.com:143 (default 993).",
+      "required": false,
+      "default": ""
+    },
+    "smtp_host": {
+      "type": "string",
+      "title": "Advanced: outgoing server (SMTP)",
+      "description": "Leave empty to detect it from your address. Own or unusual provider: smtp.example.com, or with a port smtp.example.com:587 (default 465).",
+      "required": false,
+      "default": ""
+    },
+    "username": {
+      "type": "string",
+      "title": "Advanced: login name, if different",
+      "description": "Leave empty when you log in with your email address (almost all providers).",
+      "required": false,
+      "default": ""
+    },
+    "skip_server_lookup": {
+      "type": "boolean",
+      "title": "Advanced: don't look up servers online",
+      "description": "Gmail, GMX, iCloud and other well-known providers still work. Other addresses then need both servers above.",
+      "default": false,
+      "required": false
+    }
+  }
 }
