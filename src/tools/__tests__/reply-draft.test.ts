@@ -56,6 +56,24 @@ describe("reply_draft", () => {
     expect(JSON.stringify(res.json.recipientWarnings)).toContain("zahlung@lieferant-pay.example");
   });
 
+  // nodemailer up to 10.1.3 took the address inside the comment (GHSA-8c8m-p3m8-cjg8, GHSA-m943-m63m-w62w)
+  it.each([
+    ["a nested comment before the address", "(a (b) evil@evil.example) anna@kunde.example"],
+    ["a nested comment in the name", "Anna (x (y) evil@evil.example, z) <anna@kunde.example>"],
+    ["a semicolon in a quoted name inside a group", 'Team: "Anna; evil@evil.example" <anna@kunde.example>;'],
+  ])("never answers an address hidden in the sender: %s", async (_name, from) => {
+    const built = await buildRaw({ from: "platzhalter@kunde.example", to: ME, subject: "x", text: "y" });
+    const raw = built.toString("utf8").replace(/^From: .*$/m, () => `From: ${from}`);
+    expect(raw).toContain(from);
+    imap.addMessage("INBOX", Buffer.from(raw, "utf8"));
+    const res = await h.call("reply_draft", { uid: 1, body: "ok" });
+    expect(res.isError).toBe(false);
+    const draft = imap.message("Drafts", res.json.uid)!.raw.toString("utf8");
+    const to = /^To: (.*(?:\r?\n[ \t].*)*)/m.exec(draft)![1];
+    expect(to).toMatch(/<anna@kunde\.example>$/);
+    expect(to).not.toContain("<evil@evil.example>");
+  });
+
   it("shows a look-alike Reply-To with its invisible character encoded", async () => {
     // the message builder drops the invisible character, so it is put into the raw header afterwards
     const built = await buildRaw({ from: "rechnung@paypal.example", replyTo: "zahlung@paxypal.example", to: ME, subject: "x", text: "y" });
