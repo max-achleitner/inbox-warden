@@ -126,7 +126,7 @@ Install and start **Proton Mail Bridge** (<https://proton.me/mail/bridge>). In s
 
 ## Privacy note on auto-detection
 
-To find the server settings, setup looks up your domain's MX records and asks `autoconfig.<your-domain>` and Mozilla's `autoconfig.thunderbird.net` for the domain (never the password). Set `IMAP_MCP_NO_AUTOCONFIG=1` to switch these lookups off and enter the servers yourself.
+To find the server settings, setup looks up your domain's MX records and asks `autoconfig.<your-domain>` (receives the full email address) and Mozilla's `autoconfig.thunderbird.net` (receives only the domain); neither receives the password. Set `IMAP_MCP_NO_AUTOCONFIG=1` to switch these lookups off and enter the servers yourself.
 
 ## Troubleshooting
 
